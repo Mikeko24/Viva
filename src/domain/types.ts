@@ -1,0 +1,12 @@
+export type Provider = 'gemini' | 'openrouter' | 'groq' | 'cloudflare' | 'nvidia' | 'huggingface' | 'cerebras' | 'mistral' | 'custom';
+export type AiSource = 'api' | 'local';
+export type Focus = 'all' | 'general' | 'methodology' | 'results' | 'limitations';
+export type Paper = { id: string; title: string; version: string; pageCount: number; pages: string[]; addedAt: string };
+export type Citation = { page: number; excerpt: string; verified: boolean };
+export type RubricScore = { score: number; reason: string };
+export type Feedback = { accuracy: RubricScore; completeness: RubricScore; clarity: RubricScore; strengths: string[]; gaps: string[]; improvement: string; evidence: Citation[]; unsupported: string[]; answerQuotes?: string[] };
+export type Attempt = { answer: string; followupAnswer: string; feedback: Feedback; at: string };
+export type Round = { question: string; questionEvidence: Citation; answer: string; followup: string; followupAnswer: string; attempts: Attempt[] };
+export type PracticeSession = { id: string; paperId: string; focus: Focus; count: number; source?: AiSource; provider: Provider; model: string; status: 'active' | 'paused' | 'ended' | 'complete'; phase: 'question' | 'followup' | 'feedback'; rounds: Round[]; draft: string; createdAt: string; updatedAt: string };
+export type SavedSession = { id: string; paperId: string; updatedAt: string; data: PracticeSession };
+export type Page = 'overview' | 'papers' | 'practice' | 'history' | 'settings' | 'onboarding';
