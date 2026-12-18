@@ -64,6 +64,41 @@ The NSIS installer is generated under `src-tauri/target/release/bundle/nsis/`.
 
 Launch `portable-test/Viva.exe` with its runtime and models folders intact. Portable data is stored beside the executable. Saved API keys remain in Windows Credential Manager and are shared with the installed app. Model and runtime licenses are included in the portable folder.
 
+## AI sources and providers
+
+Viva supports two ways to run questions and feedback. Choose **Local AI** or **API provider** in Settings.
+
+### API providers
+
+| Provider | Setup |
+| --- | --- |
+| Gemini | Enter a Google Gemini API key and select a Gemini model. |
+| OpenRouter | Enter an OpenRouter key and select a model ID. Free models may have rate limits. |
+| Groq | Enter a Groq key and choose a supported model. |
+| Cloudflare Workers AI | Enter a Workers AI API token and the 32-character Cloudflare account ID. |
+| NVIDIA | Enter an NVIDIA API key for the selected NIM model. |
+| Hugging Face | Enter a Hugging Face token with inference access. |
+| Cerebras | Enter a Cerebras API key and select an available model. |
+| Mistral | Enter a Mistral API key and choose a model available to your plan. |
+| Custom | Enter a provider name, an HTTPS OpenAI-compatible base URL, a model ID, and an API key. Viva calls the base URL's chat completions endpoint. |
+
+Select a preset or enter a custom model ID, connect the key, then use **Test connection**. Model availability, pricing, quotas, and data policies depend on the provider. A successful connection test confirms the selected configuration can respond at that time.
+
+With **Save key securely** enabled, Windows Credential Manager stores the key. Otherwise the key lasts until Viva closes. Viva asks for consent before sending a paper's passages and answers to the selected provider. Review that provider's data-use terms before sharing sensitive research.
+
+### Local AI
+
+Local AI runs through a local llama.cpp server and a compatible GGUF model. It needs no API key and keeps prompts and answers on the device. It does not automatically switch to a cloud provider.
+
+1. Build the portable package using the instructions below, or supply the compatible llama.cpp runtime in the `runtime/` folder beside the executable. The standard installer does not include the runtime or model.
+2. In **Settings**, select **Local AI**. Use **Select model file** to import a GGUF file if the default model is missing or you want a different one.
+3. Choose **Test local model**. Viva checks the runtime and loads the model to test a response. A valid GGUF header alone does not guarantee compatibility.
+4. Start a practice session after the test succeeds. Keep the runtime folder and its required DLLs beside the executable.
+
+Importing copies the model into Viva's local data folder and leaves the original intact. Ensure enough disk space and RAM for the model. The included portable build script uses a CPU-only runtime. Larger models may load or respond slowly.
+
+Changing the AI source in Settings affects new sessions. Existing sessions retain their original source and model. Practice offers a way to return to the original source or start a new local session while preserving the paused API session.
+
 ## How scoring works
 
 Viva provides AI-assisted coaching on each practice round. The selected model evaluates the student's answer and, when present, the follow-up answer against the question and relevant passages from the imported paper. Scores are estimates for rehearsal and have no official grading weight.
