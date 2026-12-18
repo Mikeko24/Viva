@@ -64,6 +64,44 @@ The NSIS installer is generated under `src-tauri/target/release/bundle/nsis/`.
 
 Launch `portable-test/Viva.exe` with its runtime and models folders intact. Portable data is stored beside the executable. Saved API keys remain in Windows Credential Manager and are shared with the installed app. Model and runtime licenses are included in the portable folder.
 
+## How scoring works
+
+Viva provides AI-assisted coaching on each practice round. The selected model evaluates the student's answer and, when present, the follow-up answer against the question and relevant passages from the imported paper. Scores are estimates for rehearsal and have no official grading weight.
+
+### The three criteria
+
+Each criterion receives a whole-number score from 0 to 5 and a written reason.
+
+| Criterion | What the model assesses |
+| --- | --- |
+| Accuracy | Whether the student's claims agree with the paper and are supported by its passages. A 0 means no supported answer was given. A 5 indicates a correct answer. |
+| Completeness | How much of the question and follow-up the student addressed. A 0 means the questions were not answered. A 5 indicates all key parts were covered. |
+| Clarity | How clearly and specifically the student explains the answer. A 0 means there is no explanation. A 5 indicates a clear, specific explanation. |
+
+Intermediate scores reflect partial performance. The model uses the question, answers, and retrieved passages to choose the scores and explain them. A polished paper does not earn credit for a student's vague response.
+
+### Evidence and validation
+
+1. Viva retrieves up to three relevant passages from the paper for assessment using overlap with words in the question and answers.
+2. The model returns scores, reasons, short quotes from the student's answers, strengths, gaps, an improvement suggestion, and IDs of supporting passages.
+3. Viva checks that scores are integers within 0–5, reasons are present, credited quotes occur in the student's answers, and passage IDs refer to passages supplied to the model. Text matching ignores case and normalizes whitespace.
+4. Passage excerpts are checked against the extracted text on their stated PDF pages. An accuracy score of 3 or higher requires at least one verified passage. Positive strengths or any score of 3 or higher require a credited student quote.
+5. If validation fails, Viva requests one corrected assessment. If that also fails, the round is not given a saved score and the student can retry.
+
+These checks establish that quotes and passages exist. They cannot guarantee that the model interpreted the student's reasoning or the paper correctly. Review the reasons and page excerpts when deciding what to improve.
+
+### Unanswered questions
+
+When both responses are empty or match recognized expressions of uncertainty such as “I don't know,” the prompt requests accuracy 0, completeness 0, clarity at most 1, and no strengths. Validation rejects scores above 1 for accuracy or completeness, above 2 for clarity, or any strengths for recognized non-answers. The model can still make mistakes with unfamiliar wording. Older saved feedback without credited quotes is corrected to 0 accuracy, 0 completeness, and 1 clarity when both responses match the non-answer rule.
+
+### Reading results and history
+
+The round snapshot shows the equally weighted mean of accuracy, completeness, and clarity, rounded to one decimal place. For example, scores of 4, 3, and 5 produce 4.0/5. Individual score cards include the model's reasons, and the feedback identifies strengths, gaps, suggested improvements, and verified paper support when available.
+
+History averages each criterion across the latest attempt in each reviewed round and rounds each average to the nearest whole number. Unreviewed rounds do not contribute. A retry replaces the earlier attempt for these summary calculations while the saved attempts remain available in the session detail and PDF report.
+
+Practice priorities use the latest attempt from each reviewed round. Viva collects gaps and improvement suggestions, followed by accuracy and completeness reasons, removes duplicate entries, and displays up to three priorities. PDF reports include round scores, reasons, answers, evidence, and available priorities.
+
 ## Privacy and limitations
 
 Paper passages and answers are sent to the selected API provider after per-paper consent. Local AI runs on the device. Sessions, PDFs, and preferences are stored locally. API keys are never included in reports. AI scores are coaching estimates, and model availability depends on the provider. PDFs must contain sufficient searchable text on each page.
