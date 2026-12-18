@@ -12,22 +12,6 @@
 
 Viva is a Windows desktop application for thesis and capstone defense rehearsal. Import a searchable PDF, practice answering a panelist’s questions, and review feedback with references to your paper. Sessions and reports stay on your device.
 
-## Screenshots
-
-Screenshots use fictional sample data.
-
-### Overview
-![Viva overview](docs/screenshots/overview.png)
-
-### Defense practice
-![Practice question and Paper Evidence rail](docs/screenshots/practice.png)
-
-### History
-![Practice history](docs/screenshots/history.png)
-
-### Settings
-![Viva settings](docs/screenshots/settings.png)
-
 ## Features
 
 - Import searchable PDFs and keep separate paper revisions.

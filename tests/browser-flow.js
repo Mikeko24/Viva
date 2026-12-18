@@ -40,17 +40,14 @@ async page => {
   await page.getByRole('checkbox', { name: /I understand/ }).check();
   await page.getByRole('button', { name: 'Start practice' }).click();
   await page.getByText(/What does your study show/).waitFor();
-  await page.screenshot({ path: 'tests/defense-browser.png' });
   for (let i = 0; i < 5; i++) {
     await page.getByRole('textbox', { name: 'Your answer' }).fill('The results favor quiet study spaces, based on a structured questionnaire.');
     await page.getByRole('button', { name: 'Submit answer' }).click();
     await page.getByRole('textbox', { name: 'Your follow-up answer' }).fill('The one-campus sample limits generalization to other campuses.');
     await page.getByRole('button', { name: 'Submit follow-up' }).click();
     await page.getByText('Round feedback').waitFor();
-    if (i === 0) await page.screenshot({ path: 'tests/feedback-browser.png' });
     await page.getByRole('button', { name: i === 4 ? 'Finish session' : 'Next question' }).click();
   }
   await page.getByRole('button', { name: 'History' }).click();
-  await page.screenshot({ path: 'tests/history-browser.png' });
   return { sessionRows: await page.getByText('5/5 rounds').count(), errors: await page.getByRole('alert').count() };
 }

@@ -323,10 +323,10 @@
     "semantic_hash": ""
   },
   "tests/browser-flow.js": {
-    "mtime": 1797141287.745892,
-    "seen": 1797155360.017093,
-    "ast_hash": "8a6ccf0900219731d117d2d6fb49bea4",
-    "semantic_hash": "8a6ccf0900219731d117d2d6fb49bea4"
+    "mtime": 1797596093.8022249,
+    "seen": 1797596097.7314537,
+    "ast_hash": "685129dda674778341ee45879cac7202",
+    "semantic_hash": ""
   },
   "tests/browser-recovery.js": {
     "mtime": 1797141287.7468975,
@@ -377,9 +377,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797595818.89621,
-    "seen": 1797595829.4595342,
-    "ast_hash": "85b63551649a91ea80e8fa0d4b739473",
+    "mtime": 1797596093.7977002,
+    "seen": 1797596097.7314706,
+    "ast_hash": "8c956887d8abcaa59aba3d4d9a8434d9",
     "semantic_hash": ""
   },
   "UI-UX-Direction.md": {
@@ -700,42 +700,6 @@
     "ast_hash": "494250f80608662bd0cd96876d38824a",
     "semantic_hash": ""
   },
-  "tests/defense-browser.png": {
-    "mtime": 1797127031.28486,
-    "seen": 1797155763.6890633,
-    "ast_hash": "7f862c9648c5677e004731cdb04762bc",
-    "semantic_hash": ""
-  },
-  "tests/defense-narrow-dark.png": {
-    "mtime": 1797125882.0017457,
-    "seen": 1797155763.6890671,
-    "ast_hash": "117277153bada40b8c48d949e4adf791",
-    "semantic_hash": ""
-  },
-  "tests/feedback-browser.png": {
-    "mtime": 1797127031.438892,
-    "seen": 1797155763.689071,
-    "ast_hash": "dd808de2de2555e76d29c4e224618cf4",
-    "semantic_hash": ""
-  },
-  "tests/history-browser.png": {
-    "mtime": 1797127032.005993,
-    "seen": 1797155763.689078,
-    "ast_hash": "de1476bbc70bcecf7769fae2c91e04aa",
-    "semantic_hash": ""
-  },
-  "tests/settings-175-narrow-after.png": {
-    "mtime": 1797126022.6840682,
-    "seen": 1797155763.689083,
-    "ast_hash": "a0a7de62f6dc0afcd365d93f21cd74c5",
-    "semantic_hash": ""
-  },
-  "tests/settings-175-narrow.png": {
-    "mtime": 1797126006.9007852,
-    "seen": 1797155763.6890893,
-    "ast_hash": "7723d749aacea1b8d412230825c8f754",
-    "semantic_hash": ""
-  },
   "public/thinking-orbs/solving-dark.gif": {
     "mtime": 1797156060.4995406,
     "seen": 1797156221.5233526,
@@ -812,36 +776,6 @@
     "mtime": 1797595343.122278,
     "seen": 1797595379.2311888,
     "ast_hash": "127acacc94f85ccc68a6aaed20611de9",
-    "semantic_hash": ""
-  },
-  "scripts/capture-readme.cjs": {
-    "mtime": 1797595849.7519696,
-    "seen": 1797595906.2623062,
-    "ast_hash": "7ed1082a8955120306b158d87712198d",
-    "semantic_hash": ""
-  },
-  "docs/screenshots/history.png": {
-    "mtime": 1797595768.8818262,
-    "seen": 1797595829.4595428,
-    "ast_hash": "cbf4ce890a81c2c4663e744de4dfada9",
-    "semantic_hash": ""
-  },
-  "docs/screenshots/overview.png": {
-    "mtime": 1797595766.851045,
-    "seen": 1797595829.4595451,
-    "ast_hash": "70f680824f596a0db1c6dd52a40f76b0",
-    "semantic_hash": ""
-  },
-  "docs/screenshots/practice.png": {
-    "mtime": 1797595767.8679097,
-    "seen": 1797595829.4595466,
-    "ast_hash": "3cc73e5b121ad2fc79954e28f8c8dbd8",
-    "semantic_hash": ""
-  },
-  "docs/screenshots/settings.png": {
-    "mtime": 1797595769.9226465,
-    "seen": 1797595829.459548,
-    "ast_hash": "87bc452599baa90c04c308719d15d219",
     "semantic_hash": ""
   },
   "package-lock.json": {

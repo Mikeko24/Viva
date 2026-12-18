@@ -1,14 +1,19 @@
 # Graph Report - App Planning  (2026-12-18)
 
 ## Corpus Check
-- 71 files · ~50,377 words
+- 70 files · ~50,146 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .xml 2, .icns 1)
 
 ## Summary
-- 434 nodes · 975 edges · 23 communities (14 shown, 9 thin omitted)
+- 433 nodes · 975 edges · 22 communities (14 shown, 8 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 27 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `ce33f33d`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - runtime.rs
@@ -35,28 +40,28 @@
 3. `ActionIcon()` - 18 edges
 4. `compilerOptions` - 15 edges
 5. `react` - 14 edges
-6. `TemporaryKeys` - 13 edges
-7. `db()` - 13 edges
-8. `FeedbackView()` - 13 edges
-9. `data_dir()` - 12 edges
+6. `FeedbackView()` - 13 edges
+7. `TemporaryKeys` - 13 edges
+8. `db()` - 13 edges
+9. `Paper` - 12 edges
 10. `Shell()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ai_request()` --references--> `LocalRuntime`  [EXTRACTED]
-  src-tauri/src/ai/mod.rs → src-tauri/src/local/mod.rs
-- `ai_request()` --calls--> `request()`  [EXTRACTED]
-  src-tauri/src/ai/mod.rs → src-tauri/src/local/mod.rs
-- `run()` --calls--> `shutdown()`  [EXTRACTED]
-  src-tauri/src/lib.rs → src-tauri/src/local/mod.rs
-- `run()` --references--> `TemporaryKeys`  [INFERRED]
-  src-tauri/src/lib.rs → src-tauri/src/secrets.rs
-- `event()` --calls--> `data_dir()`  [EXTRACTED]
-  src-tauri/src/local/log.rs → src-tauri/src/storage.rs
+- `FeedbackView()` --calls--> `hasNoSubstantiveAnswer()`  [EXTRACTED]
+  src/features/feedback/FeedbackView.tsx → src/domain/scoreAnswer.ts
+- `HistoryPage()` --calls--> `FeedbackView()`  [EXTRACTED]
+  src/features/history/HistoryPage.tsx → src/features/feedback/FeedbackView.tsx
+- `PracticePage()` --calls--> `FeedbackView()`  [EXTRACTED]
+  src/features/practice/PracticePage.tsx → src/features/feedback/FeedbackView.tsx
+- `App()` --calls--> `Shell()`  [EXTRACTED]
+  src/app/App.tsx → src/app/Shell.tsx
+- `Shell()` --calls--> `ActionIcon()`  [EXTRACTED]
+  src/app/Shell.tsx → src/ui/ActionIcon.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (23 total, 9 thin omitted)
+## Communities (22 total, 8 thin omitted)
 
 ### Community 0 - "runtime.rs"
 Cohesion: 0.08
@@ -116,8 +121,8 @@ Nodes (13): instruction(), object(), parseJson(), rubric(), string(), strings(),
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `ai-thesis-panelist`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 121 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 120 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
